@@ -1,0 +1,38 @@
+% Slide: Part 2 -- what makes a good flow surrogate? (agenda item, no template slide existed)
+
+\begin{frame}
+	\frametitle{What Makes a Good Flow Surrogate?}
+	\framesubtitle{Criteria, and how the Langevin wake scores}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.50\linewidth}
+			\textbf{Proposed criteria}
+			\begin{enumerate}
+				\item \textbf{Physical fidelity:} keeps the turbulent features that matter for control~[2,\,3]
+				\item \textbf{Control-relevant structure:} realistic actuator $\to$ flow $\to$ sensor chain (partial observability, noise, lag)
+				\item \textbf{Cheap \& parallel:} orders of magnitude below CFD, batchable on GPU
+				\item \textbf{Tunable family:} randomisable parameters give diverse tasks
+				\item \textbf{Verifiable:} statistics checkable against theory or data
+				\item \textbf{Non-trivial:} simple baselines leave headroom for a learned rule
+			\end{enumerate}
+		\end{column}
+		\begin{column}{0.46\linewidth}
+			\textbf{Langevin wake scorecard}
+
+			\scriptsize
+			\renewcommand{\arraystretch}{1.15}
+			\begin{tabular}{@{}cp{0.84\linewidth}@{}}
+				$\checkmark$ & Bistability + shedding, stochastic, two time scales \\
+				$\checkmark$ & Only noisy base pressure observed; actuator lag \\
+				$\sim$ & No mode coupling or advective delay (easy to add) \\
+				$\checkmark$ & $\sim$2M control steps/s on CPU \\
+				$\checkmark$ & Randomised family; optimal strategy varies by wake \\
+				$\checkmark$ & Stationary PDF, Kramers time, spectrum verified \\
+				$\times$ & Parameter ranges not yet fitted to real data \\
+				$\times$ & Drag proxy $c_d = 1 + k_x x^2 + k_A|A|^2$ is assumed; shedding suppression did not cut real drag~[6] \\
+				$\sim$ & Bang-bang already strong: is there enough headroom? \\
+			\end{tabular}
+		\end{column}
+	\end{columns}
+\end{frame}

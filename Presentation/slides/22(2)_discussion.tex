@@ -1,0 +1,46 @@
+% Slide: discussion -- ask Dr. Rigas about direction: learning value of an environment
+
+\begin{frame}
+	\frametitle{Discussion}
+	\framesubtitle{The learning value of an environment}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.48\linewidth}
+			\begingroup
+				\setlength{\fboxsep}{6pt}
+				\colorbox{ICLLightGrey}{%
+					\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+						\textbf{Question}
+
+						Which surrogates are worth meta-training on? What makes an environment valuable for \emph{learning}, not just accurate?
+					}%
+				}
+			\endgroup
+
+			\vspace{6pt}
+			\textbf{Candidate measures}
+			\begin{itemize}
+				\item \textbf{Transfer:} does a rule discovered on the surrogate improve learning on HydroGym / MAIA?
+				\item \textbf{Headroom:} gap between simple baselines and the best achievable return
+				\item \textbf{Diversity:} spread of optimal strategies across the randomised family
+							\end{itemize}
+		\end{column}
+		\begin{column}{0.48\linewidth}
+			\textbf{Points for direction}
+			\begin{itemize}
+				\item Is fidelity or diversity more important for the meta-training set?
+				\item Should parameters be calibrated against REACT / published base-pressure data first?
+				\item Which other surrogates to add next?
+			\end{itemize}
+
+			\textbf{Next steps}
+			\begin{itemize}
+				\item Add mode coupling and sensor delay
+				\item Train a PPO baseline on the randomised family
+				\item Adapter to DiscoRL's environment interface
+				\item Move batched runs onto the cluster GPUs
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
