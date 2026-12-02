@@ -9,3 +9,53 @@
 % the big problem: training isn't easy, there's a wide search space of candidate PDEs, ODEs, and simple analytical models
 
 % how do we know which environments are valauble to learn from? and how much?
+
+
+% ---------------------------------------------------------------------------
+% Slide content (the notes above are kept as speaker notes)
+% ---------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Learning Value in the Context of DiscoRL}
+	\framesubtitle{Which environments should the meta-network learn from?}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.50\linewidth}
+			\textbf{Recap}
+			\begin{itemize}
+				\item The meta-network supplies targets $\hat{\boldsymbol{\pi}}, \hat{\mathbf{y}}, \hat{\mathbf{z}}$ and learns the \emph{semantics} behind them~[1]
+				\item Agent loss: expected distance between the agent's policy and predictions and those targets
+				\[
+					L(\theta) = \mathbb{E}\big[D(\hat{\boldsymbol{\pi}}, \boldsymbol{\pi}_\theta) + D(\hat{\mathbf{y}}, \mathbf{y}_\theta) + D(\hat{\mathbf{z}}, \mathbf{z}_\theta)\big]
+				\]
+				\item \textbf{Our aim:} semantics that capture \emph{how to learn} active flow control problems
+			\end{itemize}
+
+			\begingroup
+				\setlength{\fboxsep}{6pt}
+				\colorbox{ICLLightGrey}{%
+					\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+						\textbf{The big problem:} training is not easy, and the search space of candidate PDEs, ODEs and simple analytical models is wide.
+
+						\textbf{Which environments are valuable to learn from, and how much?}
+					}%
+				}
+			\endgroup
+		\end{column}
+		\begin{column}{0.46\linewidth}
+			\centering
+			\includegraphics[width=0.85\linewidth]{discorl_discovery.png}\\
+			{\scriptsize Discovery loop: population of agents and environments~[1]}
+
+			\vspace{6pt}
+			\footnotesize
+			\renewcommand{\arraystretch}{1.15}
+			\begin{tabular}{@{}l@{\ $\leftrightarrow$\ }l@{}}
+				\textbf{Student} & meta-network \\
+				\textbf{Prep materials} & candidate surrogate environments \\
+				\textbf{Unseen exam} & real AFC task (CFD / experiment) \\
+			\end{tabular}
+		\end{column}
+	\end{columns}
+\end{frame}
