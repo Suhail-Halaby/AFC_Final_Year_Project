@@ -9,3 +9,49 @@
 
     % same case, execept we can now justify doing hard problems occaisionally at the end of training blocks
     % intelligent wieghting and parrallelisation?
+
+
+% ---------------------------------------------------------------------------
+% Slide content (the notes above are kept as speaker notes)
+% ---------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Potential Ideas}
+	\framesubtitle{Interspersed training}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.48\linewidth}
+			\textbf{The student}
+			\begin{itemize}
+				\item Sits mock exams well before the real exam to check how their study is going
+				\item The mock is not just validation: it is still learning
+				\item They ask: \emph{how well did my practice prepare me for this mock?}
+				\item Afterwards the practice regime is re-evaluated, but the knowledge gained is kept
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.48\linewidth}
+			\textbf{The meta-learner}
+			\begin{itemize}
+				\item Same idea: we can justify doing hard problems occasionally, at the end of training blocks
+				\item ``How well did the skills learned on surrogates generalise to this more complex exercise?''
+				\item Open: intelligent weighting of the environment mix, and parallelisation of the expensive runs?
+			\end{itemize}
+		\end{column}
+	\end{columns}
+
+	\vfill
+	\centering
+	\begin{tikzpicture}[x=0.5cm, y=0.5cm,
+			easy/.style={draw=ICLBlue, fill=ICLLightGrey, minimum size=0.35cm, inner sep=0pt},
+			hard/.style={draw=ICLBlue, fill=ICLBlue, minimum width=0.9cm, minimum height=0.6cm, inner sep=0pt, text=white, font=\scriptsize\bfseries}]
+		\foreach \b in {0,1,2}{
+			\pgfmathsetmacro{\xo}{\b*8}
+			\foreach \i in {0,...,4} \node[easy] at (\xo+\i*0.9,0) {};
+			\node[hard] (H\b) at (\xo+5.6,0) {hard};
+			\draw[->, ICLBlue, thick] (H\b.north) to[bend right=40] node[above, font=\scriptsize, text=ICLBlue] {re-weight} (\xo+1.8,0.6);
+		}
+		\draw[->, thick, black!60] (-0.6,-1.1) -- (22,-1.1) node[right, font=\scriptsize, text=black] {training};
+		\node[font=\scriptsize, anchor=west] at (-0.6,-1.8) {\tikz\node[easy]{}; cheap surrogates \quad \tikz\node[hard, minimum width=0.5cm, minimum height=0.35cm]{}; hard environment: still contributes to learning};
+	\end{tikzpicture}
+\end{frame}

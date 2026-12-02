@@ -14,3 +14,47 @@
 
 % big one: does meta learning implictly do this already, as the change to the learned semantics responds to meaningful performance in the environment?
 
+% ---------------------------------------------------------------------------
+% Slide content (the notes above are kept as speaker notes)
+% ---------------------------------------------------------------------------
+
+\begin{frame}
+	\frametitle{Issues}
+	\framesubtitle{Why the learning value of an environment is hard to pin down}
+
+	\footnotesize
+	\begingroup
+		\setlength{\fboxsep}{6pt}
+		\colorbox{ICLLightGrey}{%
+			\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+				\textbf{Learning value:} how useful an environment is for improving performance on, or generalisation to, an end task.
+			}%
+		}
+	\endgroup
+
+	\vspace{6pt}
+	\begin{columns}[T]
+		\begin{column}{0.44\linewidth}
+			\textbf{The catch}
+
+			If we knew an environment's learning value \emph{a priori}, the meta-learner would already have the information needed to make that judgement, so the estimate would be useless.
+
+			\vspace{4pt}
+			Posing the problem is itself difficult.
+
+			\vspace{8pt}
+			\textbf{The big one}
+
+			Does meta-learning already do this \emph{implicitly}? The learned semantics only change in response to meaningful performance in an environment.
+		\end{column}
+		\begin{column}{0.52\linewidth}
+			\textbf{Open questions}
+			\begin{itemize}
+				\item How can we estimate learning value \emph{without} evaluating the learned controller on the intended experiment?
+				\item How do we define it at all if we haven't seen the intended task?
+				\item Can we intersperse training on `easier' environments with `harder' ones?
+				\item If the goal is to quantify the depth--breadth trade-off of the environment set, how does that change surrogate selection?
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
