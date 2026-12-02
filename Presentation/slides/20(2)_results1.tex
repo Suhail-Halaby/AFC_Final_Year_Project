@@ -1,13 +1,80 @@
-% Slide: new slide 09 (blank -- add a title, subtitle and content)
+% Slides: Langevin simulation results (three frames)
+%   1. Physics validation against theory
+%   2. Domain randomisation
+%   3. Baseline controllers
 
 \begin{frame}
-	\frametitle{}
-	\framesubtitle{}
+	\frametitle{Results: Physics Validation}
+	\framesubtitle{128 uncontrolled trajectories $\times$ 1000 time units, default parameters}
 
+	\footnotesize
 	\begin{columns}[T]
 		\begin{column}{0.48\linewidth}
+			\centering\includegraphics[height=0.42\textheight]{langevin/fig03_switching_statistics.pdf}
+
+			\raggedright
+			\textbf{Switching time.} Exponential residence times: noise-driven escape. Mean 24.9 vs.\ Kramers $T_K = \sqrt2\,\pi\tau_x e^{1/4D} = 21.6$; the gap is expected at $\Delta V/D = 2.27$.
 		\end{column}
 		\begin{column}{0.48\linewidth}
+			\centering\includegraphics[height=0.42\textheight]{langevin/fig04_shedding_spectrum.pdf}
+
+			\raggedright
+			\textbf{Shedding spectrum.} Peak at $\omega/2\pi = 1.43$, broadened by the phase random walk: quasi-periodic. The stationary PDF of $x$ also matches $e^{-V/D}$.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Results: Domain Randomisation}
+	\framesubtitle{Each reset samples a new wake from a family of parameters}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.52\linewidth}
+			\includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{langevin/fig06_random_wakes_uncontrolled.pdf}
+		\end{column}
+		\begin{column}{0.44\linewidth}
+			\textbf{Uniform ranges} on $\tau_x, D, b, g_x, \lambda, \omega, k_A, c_u, \ldots$
+			\begin{itemize}
+				\item Kramers switching time: median 23.8, 5--95\% range 9.3--62.6 (episode = 50)
+				\item Some wakes switch often, some hardly at all, some are biased to one side
+				\item Asymmetry is clear in $CoP_z$ for some wakes, buried in others
+			\end{itemize}
+
+			\textbf{Why:} this is the meta-training distribution. A general rule must infer the wake type from observations alone.
+
+			\textbf{Throughput:} $\sim$2.3M control steps/s, 64--512 envs, CPU.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Results: Baseline Controllers}
+	\framesubtitle{1024 randomised wakes; same wakes and noise for every policy}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.58\linewidth}
+			\includegraphics[width=\linewidth]{langevin/fig07_baseline_returns.pdf}
+
+			\renewcommand{\arraystretch}{1.05}
+			\begin{tabular}{@{}lcccc@{}}
+				Policy & reward & $c_d$ proxy & $|x|$ & $|A|$ \\\hline
+				zero (jets off) & $-1.39$ & 2.39 & 0.90 & 1.00 \\
+				random & $-1.22$ & 2.11 & 0.88 & 0.68 \\
+				bang-bang on $CoP_z$ & $\mathbf{-0.59}$ & \textbf{1.47} & \textbf{0.34} & 0.74 \\
+				bang-bang + bleed & $-0.69$ & 1.49 & 0.50 & \textbf{0.48} \\
+			\end{tabular}
+		\end{column}
+		\begin{column}{0.38\linewidth}
+			\centering\includegraphics[height=0.36\textheight]{langevin/fig08_bleed_gain_per_wake.pdf}
+
+			\raggedright
+			\begin{itemize}
+				\item Bang-bang on $CoP_z$ centres the wake: drag proxy $-39\%$
+				\item Bleed only pays when $k_A$ is high and $c_u$ low (19\% of wakes)
+				\item Best strategy is wake-dependent: room for a learned, adaptive rule
+			\end{itemize}
 		\end{column}
 	\end{columns}
 \end{frame}

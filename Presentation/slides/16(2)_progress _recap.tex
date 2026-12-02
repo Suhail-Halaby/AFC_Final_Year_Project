@@ -1,24 +1,45 @@
-% Slide: new slide 02 (blank -- add a title, subtitle and content)
+% Slide: progress recap (meeting 2)
 
 \begin{frame}
-	\frametitle{}
-	\framesubtitle{}
+	\frametitle{Progress Recap}
+	\framesubtitle{Since the last meeting}
 
+	\footnotesize
 	\begin{columns}[T]
 		\begin{column}{0.48\linewidth}
+			\textbf{Simulation \& tooling}
+			\begin{itemize}
+				\item Continued HydroGym experimentation; trialled the cluster
+				\item Learning JAX (\texttt{jit}, \texttt{vmap}, \texttt{lax.scan})
+			\end{itemize}
+
+			\textbf{Flow surrogates}
+			\begin{itemize}
+				\item Began searching for cheap flow surrogates
+				\item Researched the stochastic Langevin wake model~[4--6]
+				\item Built a JAX Langevin wake environment + tutorial (on GitHub)
+			\end{itemize}
+
+			\textbf{Background:} literature review continued; turbulence notes progressing
 		\end{column}
 		\begin{column}{0.48\linewidth}
+			\begingroup
+				\setlength{\fboxsep}{6pt}
+				\colorbox{ICLLightGrey}{%
+					\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+						\textbf{Main outcome}
+
+						A gymnax-style JAX surrogate of a turbulent square-back wake:
+						\begin{itemize}
+							\item bistable wake asymmetry + vortex shedding
+							\item two jets, 9 discrete actions (DiscoRL-compatible)
+							\item domain randomisation over a family of wakes
+						\end{itemize}
+
+						\textbf{Cost:} $\sim$13M solver steps in 5.4\,s on a laptop CPU (incl.\ compile); $\sim$2M control steps/s batched.
+					}%
+				}
+			\endgroup
 		\end{column}
 	\end{columns}
 \end{frame}
-
-
-%% Since last time
-    % Continued with hydrogym experimentation
-    % Trialled use of the cluster
-    % Began searching for surrogates
-    % Learning the JAX syntax 
-    % Lit review continued
-    % Researched Langevin model
-    % Added tutorial to the github
-    % Progressing with turbulence notes

@@ -1,23 +1,111 @@
-% Slide: new slide 10 (blank -- add a title, subtitle and content)
+% Slides: model introduction (three frames)
+%   1. Governing equations of the Langevin model (from the tutorial) and what each term represents
+%   2. The control problem: actuation, observations, reward
+%   3. Why this model? Dynamics covered, why stochastic forcing, bistable switching via the potential
 
 \begin{frame}
-	\frametitle{}
-	\framesubtitle{}
+	\frametitle{Langevin Wake Model}
+	\framesubtitle{Governing equations (non-dimensional)~[4--6]}
 
+	\small
 	\begin{columns}[T]
-		\begin{column}{0.48\linewidth}
+		\begin{column}{0.46\linewidth}
+			\textbf{Wake asymmetry $x$ (bistable mode)}
+			\[
+				dx = \frac{1}{\tau_x}\big(x - x^3 + b + g_x u_{\text{diff}}\big)\,dt + \sqrt{\tfrac{2D}{\tau_x}}\,dW
+			\]
+
+			\textbf{Vortex shedding $A\in\mathbb{C}$ (Stuart--Landau)}
+			\[
+				dA = \big[(\lambda - g_A u_{\text{sym}} + i\omega)A - \lambda|A|^2A\big]dt + \sigma_A\,dW_A
+			\]
+
+			\footnotesize
+			Two independent modes, integrated with Euler--Maruyama ($\Delta t = 0.01$); the shedding rotation $e^{i\omega\Delta t}$ is applied exactly.
 		\end{column}
-		\begin{column}{0.48\linewidth}
+		\begin{column}{0.50\linewidth}
+			\textbf{What each term represents}
+
+			\scriptsize
+			\renewcommand{\arraystretch}{1.15}
+			\begin{tabular}{@{}p{0.25\linewidth}p{0.71\linewidth}@{}}
+				$x - x^3$ & Restoring force to two stable deflected states $x=\pm1$ \\
+				$b$ & Bias: asymmetry favouring one side \\
+				$g_x u_{\text{diff}}$ & Differential blowing pushes the wake across \\
+				$\sqrt{2D/\tau_x}\,dW$ & Turbulent forcing that drives random switching \\
+				$\tau_x$ & Time scale of the asymmetry dynamics \\
+				$\lambda$ & Shedding growth rate; amplitude saturates at $|A|=1$ \\
+				$i\omega$ & Shedding frequency, $f=\omega/2\pi$ \\
+				$g_A u_{\text{sym}}$ & Base bleed lowers the growth rate (damps shedding) \\
+				$\sigma_A\,dW_A$ & Amplitude/phase noise: quasi-periodic shedding \\
+			\end{tabular}
 		\end{column}
 	\end{columns}
 \end{frame}
 
+\begin{frame}
+	\frametitle{Langevin Wake Model}
+	\framesubtitle{The control problem}
 
-% taken from the tutorial, governing equations of the Langevin model
+	\small
+	\begin{columns}[T]
+		\begin{column}{0.48\linewidth}
+			\textbf{Actuation}: two jets, $j_L, j_R\in\{0,\tfrac12,1\}$ $\Rightarrow$ 9 discrete actions, first-order lag $\tau_u$
+			\[
+				u_{\text{diff}} = j_R - j_L, \qquad u_{\text{sym}} = \tfrac12(j_L + j_R)
+			\]
 
-% what each of the terms represent
+			\textbf{Observations}: base-pressure centre of pressure, 8-frame history
+			\[
+				CoP_z = x + \eta\,\mathrm{Re}(A) + \epsilon, \qquad CoP_y = \eta\,\mathrm{Im}(A) + \epsilon
+			\]
+			The agent never sees $x$ or $A$ directly.
+		\end{column}
+		\begin{column}{0.48\linewidth}
+			\textbf{Reward \& drag proxy}
+			\[
+				r = -\big(k_x x^2 + k_A|A|^2\big) - c_u\textstyle\sum j^2
+			\]
+			\[
+				c_d = 1 + k_x x^2 + k_A|A|^2
+			\]
 
-% why this model?
-    % which dynamics are covered
-    % why stochastic forcing 
-    % motivation behind bistabel switching, with energy func represenation
+			\textbf{Episode}: 1000 control steps (every $0.05$) = 50 time units
+
+			\textbf{Interface}: functional, gymnax-style; \texttt{reset}/\texttt{step} take a PRNG key and state, so they \texttt{jit} and \texttt{vmap}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Langevin Wake Model}
+	\framesubtitle{Why this model?}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.46\linewidth}
+			\textbf{Dynamics covered}
+			\begin{itemize}
+				\item \textbf{Bistability:} the square-back wake flips randomly between two deflected states~[5]
+				\item \textbf{Vortex shedding:} quasi-periodic global mode~[6]
+				\item \textbf{Two time scales:} slow switching ($\sim$25) vs.\ fast shedding ($f\approx1.4$)
+				\item \textbf{Partial observability} through noisy base pressure
+			\end{itemize}
+
+			\textbf{Why stochastic forcing?}
+			\begin{itemize}
+				\item Small-scale turbulence acts on the large coherent modes like random forcing~[4]
+				\item Switching is noise-driven escape over the barrier; phase noise broadens the shedding peak
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.50\linewidth}
+			\textbf{Bistability as a double-well potential}
+
+			\includegraphics[width=\linewidth]{langevin/fig02_stationary_distribution_potential.pdf}
+
+			$dx = -\tfrac{1}{\tau_x}V'(x)\,dt + \sqrt{2D/\tau_x}\,dW$, \quad $V = -\tfrac12x^2 + \tfrac14x^4 - bx$
+
+			Fokker--Planck: $P(x)\propto e^{-V/D}$. Barrier $\Delta V = \tfrac14$ vs.\ noise $D$ sets the switching rate (Kramers).
+		\end{column}
+	\end{columns}
+\end{frame}
