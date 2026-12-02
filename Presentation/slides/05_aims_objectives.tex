@@ -6,26 +6,22 @@
 	\begin{columns}[T]
 		\begin{column}{0.48\linewidth}
 			\textbf{Aim}\\
-			Understanding the extent to which knowledge about the physics of the problem helps us .
-
-
-            
-
-            
+			Understanding the extent to which knowledge about the physics of fluid flow problems contributes to the learned semantics of the target predictions.  
 
 			\textbf{Deliverables}
 			\begin{itemize}
-				\item TODO
-				\item TODO
+				\item Early stage: Identify flow surrogates, train, and validate on Hydrogym examples. Provide results.
+				\item Middle stage: Interpret preliminary results, proceed to further training on Hydrogym. Compile prelim report.
+                \item Late stage: Experimental verification.
 			\end{itemize}
 		\end{column}
 		\begin{column}{0.48\linewidth}
 			\textbf{Objectives}
 			\begin{enumerate}
-				\item TODO: objective 1
-				\item TODO: objective 2
-				\item TODO: objective 3
-				\item TODO: objective 4
+                \item Identify low-cost flow surrogates which scale favorably, identify loss function that mirrors the purpose. Implement solvers on GPU-optimized code.
+				\item Demonstrate that the learned semantics develop insight specific to fluid flows, evaluate whether some interpretability can be gleaned from these metrics.
+				\item Benchmark the discovered algorithms against REACT on the same experimental setup. 
+				\item Improve on the DiscoRL framework (ambitious, no clear path)
 			\end{enumerate}
 		\end{column}
 	\end{columns}
