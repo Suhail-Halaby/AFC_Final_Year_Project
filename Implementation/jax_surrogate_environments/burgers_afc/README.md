@@ -6,8 +6,14 @@ control: energy injected at large scales by a coherent, time-correlated
 disturbance; a forward cascade to small scales; dissipation in shocks; partial
 observation through a few sensors; and a few localised actuators.
 
+**Start with `burgers_afc_tutorial.ipynb`.** It walks through the interface,
+checks the physics against theory, measures the cascade, compares a family of
+environment variants and the baselines, and shows how to plug the environment
+into DiscoRL or a JAX training loop. Its figures are saved in `tutorial_images/`.
+
 ```
 burgers_afc/
+  burgers_afc_tutorial.ipynb  worked tutorial (figures in tutorial_images/)
   solver.py     pseudo-spectral Burgers: 2/3 dealiasing, ETDRK4, E(k), T(k), Pi(k), eps
   env.py        BurgersAFC: disco_rl single-stream interface + make_disco_env()
   baselines.py  off / random / opposition / oracle controllers, batched rollout
@@ -68,25 +74,29 @@ $$r = -\frac{P_{in} + \max(P_{act},0) - P_{ref}}{P_{ref}} - \lambda\,(\#\text{ac
   depend on u (Novikov's theorem) and drag would be uncontrollable. That's why
   the forcing is OU.
 
-### Baselines (defaults, 64 episodes)
+### Baselines (defaults, 256 episodes)
 
 | controller | reward/step | drag change |
 |---|---|---|
 | random | −0.37 | −1 % |
 | off | 0.00 | 0 % |
-| opposition (reactive, sensor-only) | +0.16 | −27 % |
-| oracle (sees hidden forcing) | +0.29 | −46 % |
+| opposition (reactive, sensor-only) | +0.17 | −28 % |
+| oracle (sees hidden forcing) | +0.30 | −46 % |
+
+Mean rewards over 64 episodes carry about ±0.03 of statistical noise, because
+the largest scales change slowly. Compare controllers on the same seeds, as
+`rollout` does.
 
 The gap between opposition and oracle is the part an agent can only reach by
 inferring the forcing's phase from sensor history, so it needs memory and
 multi-timescale credit assignment. Opposition cuts flow energy much more than
-drag (−32 % vs −5 % with small actuators): lowering wake TKE is not the same as
+drag (−33 % vs −8 % with small actuators): lowering wake TKE is not the same as
 lowering drag.
 
 ## Calibration and initial states
 
-On construction (~3 s on CPU) the env runs 8 uncontrolled simulations past
-their transient. From these it stores a bank of 64 statistically steady states
+On construction (~3 s on CPU) the env runs 64 uncontrolled simulations past
+their transient. From these it stores a bank of 512 statistically steady states
 for resets, and computes $P_{ref}$, $\varepsilon_{ref}$, $E_{ref}$ and
 $u_{ref}$, available as `env.calibration`. Pass `p_ref=...` etc. to fix them,
 for example when comparing runs across settings.
@@ -108,7 +118,7 @@ for example when comparing runs across settings.
 1. Matches the exact Cole–Hopf solution through shock formation (rel. L2 error ≤ 3e-4).
 2. Detailed triad conservation: |ΣT(k)| / max|T| ≈ 1e-7 (float32).
 3. Energy budget under control closes to 1.5e-5.
-4. Steady-state P_in = ε to 0.5 %; statistics change < 1e-4 at dt/2.
+4. Steady-state P_in = ε to within 1 %; statistics change < 1e-4 at dt/2.
 5. Shock spectrum slope −2.13 at ν = 0.01.
 6. Baselines ordered as expected.
 7. Runs through disco_rl's `BatchedJittableEnvironment`; ~47k agent steps/s on 2 CPU cores (batch 32).

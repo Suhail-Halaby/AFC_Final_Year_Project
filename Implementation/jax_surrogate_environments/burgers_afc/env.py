@@ -67,8 +67,8 @@ DEFAULTS: dict[str, Any] = dict(
     # --- episodes ---
     episode_len=200,        # agent steps (= 20 time units with defaults)
     # --- initial-state bank & calibration (run once in __init__) ---
-    bank_runs=8,            # independent uncontrolled runs
-    bank_per_run=8,         # snapshots saved per run -> bank of 64 states
+    bank_runs=64,           # independent uncontrolled runs (vmapped; sets P_ref to ~1%)
+    bank_per_run=8,         # snapshots saved per run -> bank of 512 states
     spinup_time=40.0,
     snapshot_every=10.0,    # time between saved snapshots (>> forcing_tau)
     seed=0,
