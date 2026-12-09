@@ -1,6 +1,6 @@
 """Validation suite for the Burgers solver and the BurgersAFC environment.
 
-    python -m burgers_afc.validate            # checks + validation.png
+    python -m ENV002_burgers_afc.validate            # checks + validation.png
 
 Checks
   1. Cole-Hopf: matches the exact viscous solution from u0 = sin x through
@@ -22,9 +22,9 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from burgers_afc import solver as S
-from burgers_afc.baselines import make_baselines, rollout
-from burgers_afc.env import BurgersAFC
+from . import solver as S
+from .baselines import make_baselines, rollout
+from .env import BurgersAFC
 
 RESULTS = []
 
@@ -122,7 +122,7 @@ def run_checks():
 
     # 7. disco_rl wrapper ---------------------------------------------------
     try:
-        from burgers_afc.env import make_disco_env, get_config_burgers
+        from .env import make_disco_env, get_config_burgers
         denv = make_disco_env(16, get_config_burgers(episode_len=20))
         st, ts = denv.reset(jax.random.PRNGKey(0))
         step = jax.jit(denv.step)

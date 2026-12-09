@@ -1,4 +1,4 @@
-# burgers_afc: a Burgers flow-control environment for DiscoRL
+# ENV002_burgers_afc: a Burgers flow-control environment for DiscoRL
 
 A cheap, jittable surrogate for wake control, built to sit in a DiscoRL
 meta-training set. It keeps the parts of a turbulent wake that matter for
@@ -12,7 +12,7 @@ environment variants and the baselines, and shows how to plug the environment
 into DiscoRL or a JAX training loop. Its figures are saved in `tutorial_images/`.
 
 ```
-burgers_afc/
+ENV002_burgers_afc/
   burgers_afc_tutorial.ipynb  worked tutorial (figures in tutorial_images/)
   solver.py     pseudo-spectral Burgers: 2/3 dealiasing, ETDRK4, E(k), T(k), Pi(k), eps
   env.py        BurgersAFC: disco_rl single-stream interface + make_disco_env()
@@ -26,7 +26,7 @@ burgers_afc/
 import sys
 sys.path.append("Implementation/jax_surrogate_environments")   # from the repo root
 sys.path.append("path/to/disco_rl")                            # google-deepmind/disco_rl
-from burgers_afc import make_disco_env, get_config_burgers
+from ENV002_burgers_afc import make_disco_env, get_config_burgers
 
 env = make_disco_env(batch_size=64, env_settings=get_config_burgers())
 state, ts = env.reset(jax.random.PRNGKey(0))
@@ -41,7 +41,7 @@ and it can sit next to Catch in a meta-training run. Run the checks with:
 ```
 # from the repo root
 PYTHONPATH=Implementation/jax_surrogate_environments:path/to/disco_rl \
-    python -m burgers_afc.validate Implementation/jax_surrogate_environments/burgers_afc/validation.png
+    python -m ENV002_burgers_afc.validate Implementation/jax_surrogate_environments/ENV002_burgers_afc/validation.png
 ```
 
 Dependencies: `jax`, `numpy`. Add `matplotlib` for the figure and `disco_rl`

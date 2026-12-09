@@ -41,7 +41,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from burgers_afc import solver as S
+from . import solver as S
 
 DEFAULTS: dict[str, Any] = dict(
     # --- numerics ---
