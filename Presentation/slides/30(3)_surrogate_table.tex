@@ -1,0 +1,69 @@
+% Slides: table of candidate surrogates (two frames)
+%   1. Burgers, Kuramoto--Sivashinsky, Benjamin--Bona--Mahony
+%   2. Boussinesq (Rayleigh--Benard), Buckmaster
+% Columns: surrogate | what it is (equation + physics) | drag proxy used in the reward
+% a(x,t) = actuator forcing, f(x,t) = hidden "body" disturbance, <.> = domain average
+
+\begin{frame}
+	\frametitle{Candidate Surrogates (1/2)}
+	\framesubtitle{What each model is, and the drag proxy its reward uses}
+
+	\footnotesize
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}p{0.15\linewidth}p{0.47\linewidth}p{0.33\linewidth}@{}}
+		\textbf{Surrogate} & \textbf{What it is} & \textbf{Drag proxy (reward)} \\\hline
+
+		\textbf{Burgers}~[1] \newline {\tiny\textcolor{ICLBlue}{implemented: ENV002}}
+		& $u_t + uu_x = \nu u_{xx} + f + a$ \newline
+		  1D model of turbulence. A hidden OU forcing on modes 1--3 stands in for shedding; energy cascades to small scales and is dissipated in shocks. 8 point sensors, 4 Gaussian actuators.
+		& Body power $P_{\text{in}} = \langle f u\rangle \sim$ drag $\times\,U_\infty$ \newline
+		  $r = -\dfrac{P_{\text{in}} + \max(P_{\text{act}},0) - P_{\text{ref}}}{P_{\text{ref}}} - \lambda N_{\text{on}}$ \\
+
+		\textbf{Kuramoto--Sivashinsky}~[2,\,3]
+		& $u_t + uu_x + u_{xx} + u_{xxxx} = a$ \newline
+		  Self-sustained spatio-temporal chaos: $u_{xx}$ injects energy at large scales (instability), $u_{xxxx}$ removes it at small scales. Models flame fronts and falling films; a standard deep-RL control benchmark~[3].
+		& Production $\langle u_x^2\rangle$, the energy fed in by the instability (cf.\ turbulence production) \newline
+		  $r = -\dfrac{\langle u_x^2\rangle + \max(P_{\text{act}},0) - P_{\text{ref}}}{P_{\text{ref}}} - \lambda N_{\text{on}}$ \\
+
+		\textbf{Benjamin--Bona--Mahony}~[4]
+		& $u_t + u_x + uu_x - u_{xxt} = f(x-ct) + a$ \newline
+		  Long, weakly nonlinear dispersive waves (regularised KdV). A disturbance moving at speed $c$ radiates a wave train, like a hull near a free surface. Needs a weak sponge layer, as BBM itself does not dissipate.
+		& Wave-making resistance: power the moving body puts into the waves, $P_{\text{in}} = \langle f u\rangle$ \newline
+		  (from $\tfrac{d}{dt}\tfrac12\langle u^2 + u_x^2\rangle = \langle f u\rangle + \langle a u\rangle$) \newline
+		  Same net-power reward as Burgers \\
+	\end{tabular}
+
+	\vfill
+	{\scriptsize $a$: actuator forcing; $\;f$: hidden body disturbance; $\;\langle\cdot\rangle$: domain average; $\;P_{\text{act}} = \langle a u\rangle$}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Candidate Surrogates (2/2)}
+	\framesubtitle{What each model is, and the drag proxy its reward uses}
+
+	\footnotesize
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}p{0.15\linewidth}p{0.47\linewidth}p{0.33\linewidth}@{}}
+		\textbf{Surrogate} & \textbf{What it is} & \textbf{Drag proxy (reward)} \\\hline
+
+		\textbf{Boussinesq} \newline \textbf{approximation}~[5] \newline {\tiny(Rayleigh--B\'enard)}
+		& $\nabla\!\cdot\mathbf{u} = 0$ \newline
+		  $\mathbf{u}_t + \mathbf{u}\!\cdot\!\nabla\mathbf{u} = -\nabla p + \sqrt{\Pr/\mathrm{Ra}}\,\nabla^2\mathbf{u} + \theta\,\hat{\mathbf{z}}$ \newline
+		  $\theta_t + \mathbf{u}\!\cdot\!\nabla\theta = (\mathrm{Ra}\Pr)^{-1/2}\,\nabla^2\theta$ \newline
+		  Density varies only through buoyancy. A 2D cell heated from below gives self-sustained convection rolls; actuation by segmented bottom-wall heaters. The only true 2D Navier--Stokes entry: richest physics, highest cost.
+		& Nusselt number $\mathrm{Nu} = 1 + \sqrt{\mathrm{Ra}\Pr}\,\langle w\theta\rangle$ \newline
+		  On average buoyancy power $\langle w\theta\rangle$ = viscous dissipation, so Nu plays the role of drag \newline
+		  $r = -\dfrac{\mathrm{Nu} - \mathrm{Nu}_{\text{ref}}}{\mathrm{Nu}_{\text{ref}}} - \lambda\,\text{cost}$ \\
+
+		\textbf{Buckmaster}~[6]
+		& $u_t = (u^4)_{xx} + (u^3)_x + f + a$ \newline
+		  Thin viscous film of thickness $u$ flowing down an incline: $(u^3)_x$ is gravity-driven transport, $(u^4)_{xx}$ is degenerate nonlinear spreading. Gives sharp fronts that move at finite speed. On its own it relaxes to a flat film, so it needs a disturbance $f$ (e.g.\ OU mass source); $a$: zero-mean local suction/blowing.
+		& Film dissipation $\propto u^3$ at fixed mass: \newline
+		  $c_d = \dfrac{\langle u^3\rangle}{\langle u\rangle^3} \ge 1$ \newline
+		  ($=1$ for a flat film; fronts and humps cost) \newline
+		  $r = -(c_d - c_{d,\text{ref}})/c_{d,\text{ref}} - \lambda\,\text{cost}$ \\
+	\end{tabular}
+
+	\vfill
+	{\scriptsize $a$: actuator forcing; $\;f$: hidden body disturbance; $\;\langle\cdot\rangle$: domain average; $\;P_{\text{act}} = \langle a u\rangle$}
+\end{frame}
