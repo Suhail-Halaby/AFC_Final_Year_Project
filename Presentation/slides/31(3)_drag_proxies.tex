@@ -1,0 +1,45 @@
+% Slide: one reward template for every surrogate -- drag proxy from the energy budget
+
+\begin{frame}
+	\frametitle{Drag Proxies: One Reward Template}
+	\framesubtitle{Drag $\times\,U_\infty$ = power the body puts into the flow}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.46\linewidth}
+			\textbf{Template (net power saving)}
+			\[
+				r = -\frac{D + \max(P_{\text{act}},0) - D_{\text{ref}}}{D_{\text{ref}}} - \lambda\,\text{cost}
+			\]
+			\begin{itemize}
+				\item $D$: drag proxy; $D_{\text{ref}}$: uncontrolled mean, so $r\approx0$ with jets off and $r>0$ only for a net saving
+				\item $P_{\text{act}} = \langle a u\rangle$ charged when positive, never credited: an actuator cannot act as a generator
+				\item Same scale across environments, so rewards are comparable inside one meta-training set
+			\end{itemize}
+
+			\textbf{Langevin wake} (meeting 2) fits too: $c_d = 1 + k_x x^2 + k_A|A|^2$
+		\end{column}
+		\begin{column}{0.50\linewidth}
+			\textbf{Where each proxy comes from}
+
+			\scriptsize
+			\renewcommand{\arraystretch}{1.2}
+			\begin{tabular}{@{}p{0.27\linewidth}p{0.22\linewidth}p{0.41\linewidth}@{}}
+				\textbf{Surrogate} & $D$ & \textbf{Energy source} \\\hline
+				Burgers & $\langle f u\rangle$ & Hidden body forcing \\
+				KS & $\langle u_x^2\rangle$ & Instability, $u_{xx}$ term \\
+				BBM & $\langle f u\rangle$ & Moving body radiating waves \\
+				Boussinesq & Nu & Buoyancy, $\langle w\theta\rangle$ \\
+				Buckmaster & $\langle u^3\rangle/\langle u\rangle^3$ & Gravity-driven film shear \\
+			\end{tabular}
+
+			\vspace{6pt}
+			\footnotesize
+			\textbf{Caveats}
+			\begin{itemize}
+				\item All proxies are assumed, not fitted to vehicle drag (same issue as the Langevin $c_d$)
+				\item KS and Boussinesq are self-sustained; Burgers, BBM and Buckmaster need an external disturbance $f$
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}

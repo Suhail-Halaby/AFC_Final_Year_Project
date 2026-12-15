@@ -1,0 +1,43 @@
+%!TEX program = xelatex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% AFC Final Year Project -- Bi-weekly presentation, meeting 3
+% Same preamble as main_meeting2.tex; inputs the slides labelled XX(3)_name.
+% OVERLEAF: Menu -> Settings -> Compiler -> XeLaTeX; set this file as the main document.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+	aspectratio=169,
+	t,
+	onlytextwidth,
+	10pt,
+]{beamer}
+
+\usetheme{Imperial}
+\usepackage{tikz}
+\usepackage{mathtools}
+\usepackage{amssymb} % \checkmark
+\graphicspath{{Images/}{figures/}{./}{Presentation/Images/}{Presentation/figures/}}
+
+\title{Reinforcement Learning for Active Flow Control Applied to Road Vehicles}
+\subtitle{Final Year Project Bi-weekly Presentation 3}
+\author{Suhail Halaby}
+\institute{Supervisor: Georgios Rigas \\ Department of Aeronautics, Imperial College London}
+\date{\today}
+
+\begin{document}
+
+\input{"slides/15(2)_meeting2"} % title slide (reads \subtitle above)
+\input{"slides/29(3)_titleslide_surrogates"}
+\input{"slides/30(3)_surrogate_table"}
+\input{"slides/31(3)_drag_proxies"}
+\input{"slides/32(3)_references"}
+
+\begingroup
+	\setbeamercolor{background canvas}{bg=ICLBlue}
+	\setbeamercolor{normal text}{fg=white}\usebeamercolor[fg]{normal text}
+	\setbeamertemplate{closing slide logo}[logo]{ICL_Logo_White.pdf}
+	\setbeamertemplate{closing slide text}[text]{End, Meeting 3}
+	\usebeamertemplate{closing slide}
+\endgroup
+
+\end{document}
