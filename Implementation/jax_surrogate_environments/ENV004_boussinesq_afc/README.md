@@ -20,7 +20,14 @@ ENV004_boussinesq_afc/
   env.py        BoussinesqAFC: disco_rl single-stream interface + make_disco_env(); topographies
   baselines.py  off / random / opposition / best_constant (+ greedy / mpc planners), batched rollout
   validate.py   9 checks + validation.png
+  boussinesq_afc_tutorial.ipynb  worked tutorial (figures in tutorial_images/)
 ```
+
+**Start with `boussinesq_afc_tutorial.ipynb`.** It walks through the
+interface, the physics checks, the three flow regimes, what the actuators can
+and can't do, how much the sensors reveal, the baselines, a family of variants
+for meta-training, and how to plug the environment into DiscoRL or a plain JAX
+training loop. Its figures are saved in `tutorial_images/`.
 
 ## Quick start
 
@@ -48,7 +55,8 @@ PYTHONPATH=Implementation/jax_surrogate_environments:path/to/disco_rl \
 ```
 
 Dependencies: `jax`, `numpy`, `scipy` (one root-find in `validate.py`). Add
-`matplotlib` for the figure and `disco_rl` (with its deps) for the wrapper.
+`matplotlib` for the figures, `optax` for the tutorial's decoder study, and
+`disco_rl` (with its deps) for the wrapper.
 
 ## The physics
 
@@ -218,7 +226,7 @@ a clear error.
 | `n_sensors`, `sensor_span`, `sensor_positions`, `sensor_field`, `sensor_noise`, `obs_history`, `obs_stride`, `obs_last_action`, `obs_mode` | partial observability (same options as ENV003) |
 | `reward_mode`, `actuation_cost` | the goal |
 | `friction` | bed friction (adds dissipation, the analogue of skin friction) |
-| `episode_len`, `substeps` | horizon and control interval (default 300 × 1 time unit ≈ 7 soliton periods) |
+| `episode_len`, `substeps` | horizon and control interval (default 300 × 1 time unit ≈ 5 shedding periods of ~57) |
 
 ## Validation (all pass)
 
