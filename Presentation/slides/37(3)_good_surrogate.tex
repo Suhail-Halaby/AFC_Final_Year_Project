@@ -1,0 +1,91 @@
+% Slides: what makes a good surrogate? (two frames)
+%   1. Ingredients of a real wake, and which environment carries each one
+%   2. Criteria for a good surrogate, and the case for judging the set, not one environment
+
+% \yes / \partly / \no marks for the ingredient table
+\providecommand{\yes}{\textcolor{ICLBlue}{$\checkmark$}}
+\providecommand{\partly}{\textcolor{ICLBlue}{$\sim$}}
+\providecommand{\no}{\textcolor{black!35}{--}}
+
+\begin{frame}
+	\frametitle{What Makes a Good Surrogate?}
+	\framesubtitle{Which ingredients of a real wake does each environment carry?}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.64\linewidth}
+			\renewcommand{\arraystretch}{1.25}
+			\begin{tabular}{@{}p{0.45\linewidth}cccc@{}}
+				\textbf{Ingredient} & \textbf{Langevin} & \textbf{Burgers} & \textbf{KS} & \textbf{Boussinesq} \\\hline
+				Coherent shedding mode & \yes & \partly & \no & \yes \\
+				Bistable wake switching & \yes & \no & \no & \no \\
+				Energy cascade across scales & \no & \yes & \yes & \no \\
+				Self-sustained chaos & \no & \no & \yes & \no \\
+				Hidden free-stream unsteadiness & \partly & \yes & \no & \yes \\
+				A body with real pressure drag & \no & \no & \no & \yes \\
+				Non-local pressure coupling & \no & \no & \no & \yes \\
+				One ``Re''-like regime parameter & \no & $\nu$ & $L$ & $F$ \\
+				Partial, noisy observation & \yes & \yes & \yes & \yes \\
+			\end{tabular}
+
+			\vspace{4pt}
+			{\scriptsize \yes\ carried \quad \partly\ partly \quad \no\ absent\\ Burgers' ``shedding'' is the hidden forcing itself; Langevin's unsteadiness is white noise.}
+		\end{column}
+		\begin{column}{0.33\linewidth}
+			\textbf{Reading the table}
+			\begin{itemize}
+				\item No column is full: every model misses most ingredients
+				\item Each new environment was built to add what the others lack: cascade, then chaos, then a body
+				\item Only Boussinesq has a drag that is a real force; the rest use an energy-budget proxy (drag $\times\,U_\infty$ = power in)
+			\end{itemize}
+
+			\vspace{4pt}
+			\begingroup
+				\setlength{\fboxsep}{5pt}
+				\colorbox{ICLLightGrey}{%
+					\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+						\textbf{No single surrogate is the wake.} The \emph{set} has to cover it.
+					}%
+				}
+			\endgroup
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{What Makes a Good Surrogate?}
+	\framesubtitle{Two questions: is it faithful, and is it worth learning from?}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.48\linewidth}
+			\textbf{Fidelity: does it keep what matters for control?}
+			\begin{enumerate}
+				\item \textbf{Ingredients:} carries at least one physical mechanism of the real wake (previous slide)
+				\item \textbf{Honest drag proxy:} derived from the energy budget, not assumed; actuator power charged, never credited, so there is no exploit
+				\item \textbf{Realistic control chain:} few sensors, hidden disturbance, localised zero-mean actuators; beating reactive control needs memory
+				\item \textbf{Verifiable:} statistics checked against theory (validation suites of 8, 12 and 9 checks)
+			\end{enumerate}
+		\end{column}
+		\begin{column}{0.48\linewidth}
+			\textbf{Learning value: is it worth meta-training on?}
+			\begin{enumerate}
+				\setcounter{enumi}{4}
+				\item \textbf{Cheap and parallel:} pure JAX, \texttt{jit} + \texttt{vmap}; one shared DiscoRL interface for every environment
+				\item \textbf{Tunable family:} $\nu$, $L$, $F$ and randomised parameters give many distinct tasks
+				\item \textbf{Headroom:} simple baselines leave room for a learned rule (Langevin bang-bang was already strong)
+				\item \textbf{Complementary:} adds an ingredient the rest of the set lacks
+			\end{enumerate}
+		\end{column}
+	\end{columns}
+
+	\vfill
+	\begingroup
+		\setlength{\fboxsep}{6pt}
+		\colorbox{ICLLightGrey}{%
+			\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+				\textbf{Open question.} Criteria 1--7 can be checked one environment at a time. Criterion 8 cannot: it is a property of the set. Which mix of surrogates transfers best to HydroGym / MAIA?
+			}%
+		}
+	\endgroup
+\end{frame}
