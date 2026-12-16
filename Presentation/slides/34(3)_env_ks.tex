@@ -1,0 +1,73 @@
+% Slides: ENV003 Kuramoto--Sivashinsky AFC (two frames)
+%   1. The environment: what it models, equation, control problem
+%   2. Implementation: the environment in action (figures from the tutorial)
+
+\begin{frame}
+	\frametitle{ENV003: Kuramoto--Sivashinsky}
+	\framesubtitle{Self-sustained deterministic chaos}
+
+	\small
+	\begin{columns}[T]
+		\begin{column}{0.46\linewidth}
+			\textbf{What it adds}\\
+			Nothing forces the flow from outside. Large scales are linearly unstable, the nonlinearity spreads their energy, hyperdiffusion removes it. The flow never settles and is sensitive to its initial state, like turbulence.
+
+			\[
+				u_t + uu_x + u_{xx} + u_{xxxx} = a, \quad x\in[0,L)
+			\]
+			{\scriptsize\hfill Kuramoto \& Tsuzuki~[2], Sivashinsky~[3]}
+
+			\scriptsize
+			\renewcommand{\arraystretch}{1.15}
+			\begin{tabular}{@{}p{0.22\linewidth}p{0.74\linewidth}@{}}
+				$+u_{xx}$ & Production: $\sigma(k) = k^2 - k^4 > 0$ for $0<k<1$ \\
+				$uu_x$ & Transfer between scales; conserves energy \\
+				$+u_{xxxx}$ & Small-scale dissipation (hyperviscosity) \\
+				$L$ & The ``Reynolds number'': $\approx L/2\pi$ unstable modes \\
+			\end{tabular}
+		\end{column}
+		\begin{column}{0.50\linewidth}
+			\textbf{The control problem}
+
+			\scriptsize
+			\renewcommand{\arraystretch}{1.2}
+			\begin{tabular}{@{}p{0.24\linewidth}p{0.72\linewidth}@{}}
+				Domain & $L = 22$ (standard benchmark~[4]): 3 unstable modes, $\lambda_1\approx0.047$, Lyapunov time $\approx21$ \\
+				Actuators & 4 zero-mean Gaussian bumps, off / $\pm A$ $\Rightarrow$ 81 actions \\
+				Sensors & $u$ and/or $u_x$ (wall-shear-like) at any point, optional noise and frame history \\
+				Drag proxy & Dissipated power $D = \langle u_{xx}^2\rangle$; balances production $\langle u_x^2\rangle$ on average \\
+				Reward & $r = -\dfrac{D + \max(P_{\text{act}},0) - D_{\text{ref}}}{D_{\text{ref}}} - \lambda\sum_j s_j^2$ \\
+				Solver & Pseudo-spectral, 2/3 dealiasing, ETDRK4 \\
+			\end{tabular}
+
+			\vspace{4pt}
+			\footnotesize
+			Energy budget: $\dot E = P_{\text{prod}} - D + P_{\text{act}}$. Resets from 512 chaotic snapshots; calibration checks none fell onto an equilibrium.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{ENV003: Kuramoto--Sivashinsky}
+	\framesubtitle{Implementation: one uncontrolled episode}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.62\linewidth}
+			\centering
+			\includegraphics[width=\linewidth, height=0.80\textheight, keepaspectratio]{ks/fig02_single_episode.pdf}
+		\end{column}
+		\begin{column}{0.35\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{ks/fig01_actuators_sensors.pdf}
+
+			\raggedright
+			\begin{itemize}
+				\item \textbf{Top left:} $u(x,t)$; cells merge, split and drift (dotted: sensors)
+				\item \textbf{Top right:} what the agent sees: 8 sensors, noise 0.2
+				\item \textbf{Bottom:} production and dissipation track each other about $D_{\text{ref}}$
+				\item \textbf{Above:} actuators $g_j(x)$ and a snapshot with sensor readings
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}

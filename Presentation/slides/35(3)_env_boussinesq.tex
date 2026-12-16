@@ -1,0 +1,66 @@
+% Slides: ENV004 Boussinesq flow over topography (two frames)
+%   1. The environment: what it models, equations, control problem
+%   2. Implementation: the environment in action (figures from the tutorial)
+
+\begin{frame}
+	\frametitle{ENV004: Boussinesq Flow over Topography}
+	\framesubtitle{A body with real pressure drag and self-excited shedding}
+
+	\small
+	\begin{columns}[T]
+		\begin{column}{0.46\linewidth}
+			\textbf{What it adds}\\
+			None of the others has a \emph{body}. Here a current flows over a submerged obstacle, which feels a real form drag (wave resistance). Near $F = 1$ it sheds solitary waves upstream periodically~[6]: the analogue of vortex shedding.
+
+			\footnotesize
+			Units $g = h_0 = 1$, bed at $z = -h(x)$, $h = 1 - b(x)$:
+			\begin{align*}
+				&\eta_t + \big[(h+\eta)u\big]_x = q \\
+				&u_t + uu_x + \eta_x = \mathcal{B}(u_t + U_0u_x) - p_x - \dots \\
+				&\mathcal{B}v = \tfrac{h}{2}(hv)_{xx} - \tfrac{h^2}{6}v_{xx}
+			\end{align*}
+			Shallow water plus Peregrine's non-hydrostatic correction~[5]. $\mathcal{B}$ is elliptic in $u_t$, like a pressure-Poisson solve.
+		\end{column}
+		\begin{column}{0.50\linewidth}
+			\textbf{The control problem}
+
+			\scriptsize
+			\renewcommand{\arraystretch}{1.2}
+			\begin{tabular}{@{}p{0.24\linewidth}p{0.72\linewidth}@{}}
+				Stream & $U = F$ (Froude number, the ``Reynolds number'') + hidden OU fluctuation \\
+				Boundaries & Periodic domain with sponge layers at both ends: open inflow/outflow \\
+				Actuators & 4 zero-mean surface-pressure patches over the obstacle (``plasma actuators'') or bed sources $q$ (``synthetic jets''); off / $\pm A$ $\Rightarrow$ 81 actions \\
+				Sensors & Wave gauges $\eta$ and/or velocity probes $u$, $\pm32$ depths about the crest \\
+				Drag proxy & Pressure drag $D$ on the obstacle; power $DU$ \\
+				Reward & $r = -\dfrac{DU + \max(P_{\text{act}},0) - P_{\text{ref}}}{P_{\text{ref}}} - \lambda\sum_j s_j^2$ \\
+			\end{tabular}
+
+			\vspace{4pt}
+			\footnotesize
+			Three regimes in $F$: subcritical (steady, no drag), \textbf{transcritical} (shedding, default $F=1$), supercritical (steady).
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{ENV004: Boussinesq Flow over Topography}
+	\framesubtitle{Implementation: geometry and one uncontrolled episode}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.44\linewidth}
+			\centering
+			\includegraphics[width=\linewidth, height=0.66\textheight, keepaspectratio]{boussinesq/fig01_geometry.pdf}
+
+			\raggedright
+			Side view; four pressure patches over the obstacle; a banked state with upstream solitons, lee-side depression and wave gauges.
+		\end{column}
+		\begin{column}{0.54\linewidth}
+			\centering
+			\includegraphics[width=\linewidth, height=0.66\textheight, keepaspectratio]{boussinesq/fig02_single_episode.pdf}
+
+			\raggedright
+			$\eta(x,t)$: solitons shed upstream periodically (dotted: gauges). Bottom: drag stays near $D_{\text{ref}}$ while the hidden inflow wanders.
+		\end{column}
+	\end{columns}
+\end{frame}
