@@ -96,7 +96,7 @@ DEFAULTS: dict[str, Any] = dict(
     reward_mode="power",    # 'power' | 'drag' | 'energy'
     actuation_cost=0.01,    # lambda, per active actuator, in units of the reference
     # --- episodes ---
-    episode_len=300,        # agent steps (= 300 time units ~ 3-4 soliton emission periods)
+    episode_len=300,        # agent steps (= 300 time units ~ 5 soliton shedding periods)
     # --- initial-state bank & calibration (run once in __init__) ---
     bank_runs=32,           # independent uncontrolled runs (vmapped)
     bank_per_run=16,        # snapshots per run -> bank of 512 states
