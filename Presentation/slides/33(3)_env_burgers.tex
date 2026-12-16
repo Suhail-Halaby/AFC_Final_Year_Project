@@ -1,0 +1,69 @@
+% Slides: ENV002 Burgers AFC (two frames)
+%   1. The environment: what it models, equation, control problem
+%   2. Implementation: the environment in action (figures from the tutorial)
+
+\begin{frame}
+	\frametitle{ENV002: Burgers}
+	\framesubtitle{Inter-scale energy transfer driven by a hidden disturbance}
+
+	\small
+	\begin{columns}[T]
+		\begin{column}{0.46\linewidth}
+			\textbf{What it adds}\\
+			Langevin modelled the low-order wake. This models the \emph{energy cascade}: a coherent disturbance feeds large scales, the nonlinearity carries energy to small scales, shocks dissipate it.
+
+			\[
+				u_t + \big(\tfrac12u^2\big)_x = \nu u_{xx} + f + a, \quad x\in[0,2\pi)
+			\]
+			{\scriptsize\hfill Burgers~[1]}
+
+			\textbf{Hidden body forcing $f$}: Fourier modes 1--3 with OU amplitudes (correlation time $\tau_f$), the analogue of shedding. Never seen by the agent.
+
+			\footnotesize
+			OU, not white noise: with white forcing $\langle fu\rangle$ is independent of $u$ (Novikov), so drag could not be controlled.
+		\end{column}
+		\begin{column}{0.50\linewidth}
+			\textbf{The control problem}
+
+			\scriptsize
+			\renewcommand{\arraystretch}{1.2}
+			\begin{tabular}{@{}p{0.24\linewidth}p{0.72\linewidth}@{}}
+				Actuators & 4 zero-mean Gaussian bumps, each off / $+A$ / $-A$ $\Rightarrow 3^4 = 81$ discrete actions \\
+				Sensors & $u$ at 8 points, scaled by uncontrolled $u_{\text{rms}}$; no frame history, so beating reactive control needs memory \\
+				Drag proxy & $P_{\text{in}} = \langle f u\rangle$, the power the body puts into the flow ($\sim$ drag $\times\,U_\infty$) \\
+				Reward & $r = -\dfrac{P_{\text{in}} + \max(P_{\text{act}},0) - P_{\text{ref}}}{P_{\text{ref}}} - \lambda\sum_j s_j^2$ \\
+				Solver & Pseudo-spectral, 2/3 dealiasing, ETDRK4 \\
+				Resets & Bank of 512 statistically steady states from 64 calibration runs \\
+			\end{tabular}
+
+			\vspace{4pt}
+			\footnotesize
+			Actuator power is charged when positive and never credited, so driving $u$ against $f$ is not an exploit.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{ENV002: Burgers}
+	\framesubtitle{Implementation: one uncontrolled episode}
+
+	\footnotesize
+	\begin{columns}[T]
+		\begin{column}{0.62\linewidth}
+			\centering
+			\includegraphics[width=\linewidth, height=0.80\textheight, keepaspectratio]{burgers/fig02_single_episode.pdf}
+		\end{column}
+		\begin{column}{0.35\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{burgers/fig01_actuators_sensors.pdf}
+
+			\raggedright
+			\begin{itemize}
+				\item \textbf{Top left:} $u(x,t)$; shocks are the sharp red/blue fronts (dotted: sensors)
+				\item \textbf{Top right:} hidden forcing $f(x,t)$
+				\item \textbf{Bottom:} drag proxy $P_{\text{in}}$; dissipation lags it as energy cascades down
+				\item \textbf{Above:} actuators $g_j(x)$ and the 8 sensors
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
